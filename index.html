@@ -1,105 +1,49 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090d18">
-<title>Universal Web Portal V2</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<header class="topbar">
-  <div class="brand">UNIVERSAL <span>PORTAL</span></div>
-  <div class="creator">Created by Satyam Tripathi</div>
-</header>
-
-
- <!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>Universal Web Portal V2</title>
+<title>Universal Web Portal V3</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--panel2:#19283d;--line:#2b3c53;--text:#edf3fb;--muted:#9aabc1;--accent:#82adff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172844 0,#0b1220 52%);color:var(--text);font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif;min-height:100vh}
-main{width:min(1120px,93%);margin:auto;padding:25px 0 55px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:32px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:18px}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#5c91ff,#8c70ec);display:grid;place-items:center;font-size:21px}.pill{border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:var(--muted);font-size:12px}
-h1{font-size:clamp(30px,5vw,45px);letter-spacing:-1.3px;line-height:1.1;margin:0 0 9px}.sub{color:var(--muted);margin:0}
-.hero{margin-bottom:25px}.search{display:flex;gap:8px;margin-top:20px;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:15px;max-width:780px}
-input,select{font:inherit;color:var(--text);background:#0c1625;border:1px solid var(--line);border-radius:10px;padding:11px;min-width:0}#search{border:0;background:transparent;flex:1}
-button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--accent);color:#081426;font-weight:750}
-button.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
-button.danger{background:transparent;border:1px solid #70434a;color:#ffb3b3;padding:6px 10px}
-.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:28px 0 12px}.sectionhead h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:12px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}.filter{background:var(--panel2);border:1px solid var(--line);color:var(--muted);padding:7px 11px;font-size:13px}.filter.active{background:#263d60;color:#fff;border-color:#638ac2}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:11px}
-.tile{display:flex;align-items:center;gap:11px;padding:14px;background:linear-gradient(145deg,var(--panel),#101a2a);border:1px solid var(--line);border-radius:14px;color:var(--text);text-decoration:none;min-height:76px}
-.tile:hover{border-color:#668dc9;transform:translateY(-1px)}.tileicon{width:40px;height:40px;flex:0 0 40px;border-radius:11px;background:var(--panel2);display:grid;place-items:center;color:#c5d9ff;font-weight:800}
-.tile strong{display:block;font-size:14px}.tile small{display:block;color:var(--muted);font-size:12px;overflow-wrap:anywhere}.tile .arrow{margin-left:auto;color:var(--muted)}
-.panel{padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:15px}.formgrid{display:grid;grid-template-columns:1fr 1.5fr 1fr auto;gap:8px}
-.list{display:grid;gap:8px;margin-top:12px}.item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item .desc{flex:1;min-width:0;overflow-wrap:anywhere}.item small{display:block;color:var(--muted)}
-.note{margin-top:25px;background:#142238;border:1px solid #304665;border-radius:13px;padding:14px;color:#c5d5e9;font-size:13px}
-.empty{color:var(--muted);font-size:13px;padding:10px 0}footer{text-align:center;color:var(--muted);font-size:12px;margin-top:30px}
-@media(max-width:700px){.formgrid{grid-template-columns:1fr 1fr}.formgrid button{grid-column:1/-1}.pill{display:none}}
-@media(max-width:480px){main{padding-top:18px}.search{padding:6px}.search button{padding:9px}.grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}}
+:root{color-scheme:dark;--bg:#09111f;--panel:rgba(20,32,51,.78);--line:rgba(174,198,235,.18);--text:#eef4ff;--muted:#a7b6cc;--accent:#91b7ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0,#1b3151 0,transparent 42%),linear-gradient(145deg,#09111f,#101a2b 65%,#0b1423);color:var(--text);font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+main{width:min(1180px,94%);margin:auto;padding:18px 0 38px}header{position:sticky;top:8px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;margin-bottom:30px;border:1px solid var(--line);border-radius:17px;background:rgba(13,23,39,.76);backdrop-filter:blur(18px);box-shadow:0 12px 35px #0004}.brand{display:flex;align-items:center;gap:10px;font-weight:800}.logo{width:37px;height:37px;border-radius:12px;background:linear-gradient(135deg,#6b9cff,#9a75ef);display:grid;place-items:center}.creator{font-size:12px;color:#d6e3fa;border:1px solid var(--line);border-radius:99px;padding:6px 10px}
+h1{font-size:clamp(29px,5vw,44px);line-height:1.1;letter-spacing:-1px;margin:0 0 8px}.muted{color:var(--muted)}.hero{margin-bottom:23px}.search{display:flex;gap:8px;max-width:800px;margin-top:17px;padding:7px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}input,select{min-width:0;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#0b1627;color:var(--text);font:inherit}#search{border:0;background:transparent;flex:1}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--accent);color:#0b1728;font:inherit;font-weight:750}button.secondary{background:#1b2b43;border:1px solid var(--line);color:var(--text)}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:25px 0 11px}.sectionhead h2{font-size:17px;margin:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:10px}.tile{display:flex;align-items:center;gap:11px;padding:13px;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:var(--text);text-align:left;min-height:72px}.tile:hover{border-color:#83aef3}.tileicon{width:39px;height:39px;flex:0 0 39px;border-radius:11px;background:#223653;display:grid;place-items:center;font-weight:800}.tile strong{display:block}.tile small{display:block;color:var(--muted);font-size:12px}.viewer{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0b1524}.viewerbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px;background:var(--panel)}.viewerbar input{flex:1;min-width:180px}.viewer iframe{display:block;width:100%;height:min(70vh,680px);border:0;background:white}.placeholder{padding:30px 18px;text-align:center;color:var(--muted)}.notice{margin-top:18px;padding:13px 15px;border:1px solid #435b7a;border-radius:13px;background:#15253a;color:#c9d8ed;font-size:13px}.bookmarks{display:grid;gap:8px}.bookmark{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}.bookmark span{flex:1;min-width:0;overflow-wrap:anywhere}.bookmark small{display:block;color:var(--muted)}footer{text-align:center;margin:28px 0 0;color:var(--muted);font-size:12px}
+@media(max-width:560px){header{top:4px}.creator{font-size:10px}.grid{grid-template-columns:1fr}.viewer iframe{height:58vh}.search button{padding:9px}}
 </style>
 </head>
 <body><main>
-<header><div class="brand"><div class="logo">✦</div>Universal Web Portal</div><span class="pill">V2.0 · Allowlisted proxy starter</span></header>
-<section class="hero">
-<h1>Your web, in one place.</h1><p class="sub">Search, organize and open approved websites from one dashboard.</p>
-<form class="search" id="searchForm"><input id="search" placeholder="Search the web or enter a website address…" aria-label="Search"><button>Search ↗</button></form>
-</section>
-<div class="sectionhead"><h2>Browse by category</h2><span class="muted" id="count"></span></div>
-<div class="filters" id="filters"></div>
-<div class="grid" id="sites"></div>
-<div class="sectionhead"><h2>My bookmarks</h2><span class="muted">Saved on this browser</span></div>
-<section class="panel">
-<form id="addForm" class="formgrid">
-<input id="name" placeholder="Website name" required maxlength="45">
-<input id="url" type="url" placeholder="https://example.com" required>
-<select id="category"><option>Learning</option><option>Development</option><option>Social</option><option>Media</option><option>Work</option><option>Other</option></select>
-<button>Add bookmark +</button>
-</form><div id="bookmarks" class="list"></div>
-<p class="muted">Bookmarks are stored locally in this browser. Use only links permitted by your network and school policy.</p>
-</section>
-<div class="note"><strong>Proxy status:</strong> The dashboard works as a static website. To use the proxy feature, deploy the included Worker and configure its allowlist for domains you own or are authorized to proxy. The starter proxy supports public pages and same-origin navigation rewriting; complex apps, sign-in, streaming and sites with strict security policies may not work.</div>
-<footer>Universal Web Portal V2 · HTML, CSS, JavaScript + optional Cloudflare Worker</footer>
+<header><div class="brand"><div class="logo">✦</div><span>Universal Web Portal</span></div><span class="creator">Created by Satyam Tripathi</span></header>
+<section class="hero"><h1>Your web, in one place.</h1><p class="muted">A school-approved portal for opening websites and viewing content that allows embedding.</p>
+<form class="search" id="searchForm"><input id="search" aria-label="Search" placeholder="Search Google or paste a website / YouTube video URL"><button>Go ↗</button></form></section>
+<div class="sectionhead"><h2>Websites</h2><span class="muted">Select a site</span></div><div class="grid" id="sites"></div>
+<div class="sectionhead"><h2>Portal viewer</h2><span class="muted" id="viewerStatus">No page selected</span></div>
+<section class="viewer"><div class="viewerbar"><input id="viewerUrl" placeholder="Paste an approved page or YouTube video URL"><button id="loadBtn">View here</button><button class="secondary" id="openBtn">Open official site ↗</button></div><div id="frameArea" class="placeholder">Choose a website above or paste a YouTube video URL. Some websites block in-page viewing; use “Open official site” when that happens.</div></section>
+<div class="sectionhead"><h2>Saved links</h2><span class="muted">Stored only in this browser</span></div>
+<form class="search" id="saveForm"><input id="saveName" placeholder="Link name" required><input id="saveUrl" placeholder="https://…" type="url" required><button>Save +</button></form><div class="bookmarks" id="bookmarks"></div>
+<div class="notice"><strong>Important:</strong> This portal does not bypass school filters or disguise blocked traffic. YouTube videos can be displayed here using YouTube’s official embed player when embedding is permitted. Instagram and Facebook generally restrict full-site iframe embedding, so use their official websites or approved embed tools. If an approved site is blocked by the school network, ask the school administrator to allow it.</div>
+<footer>Universal Web Portal V3 · Official links and permitted embeds</footer>
 </main>
 <script>
-const DEFAULTS = [
- {name:"Google",url:"https://www.google.com/",category:"Search",desc:"Search engine",icon:"G"},
- {name:"Wikipedia",url:"https://www.wikipedia.org/",category:"Learning",desc:"Free encyclopedia",icon:"W"},
- {name:"Khan Academy",url:"https://www.khanacademy.org/",category:"Learning",desc:"Free learning",icon:"K"},
- {name:"YouTube",url:"https://www.youtube.com/",category:"Media",desc:"Videos and lessons",icon:"▶"},
- {name:"GitHub",url:"https://github.com/",category:"Development",desc:"Code and projects",icon:"⌘"},
- {name:"W3Schools",url:"https://www.w3schools.com/",category:"Development",desc:"Web tutorials",icon:"W3"}
+const SITES=[
+ {name:'Google',url:'https://www.google.com/',icon:'G',desc:'Search the web',mode:'external'},
+ {name:'YouTube',url:'https://www.youtube.com/',icon:'▶',desc:'Official video site',mode:'external'},
+ {name:'Khan Academy',url:'https://www.khanacademy.org/',icon:'K',desc:'Free learning',mode:'external'},
+ {name:'Wikipedia',url:'https://www.wikipedia.org/',icon:'W',desc:'Free encyclopedia',mode:'external'},
+ {name:'Instagram',url:'https://www.instagram.com/',icon:'◎',desc:'Official website',mode:'external'},
+ {name:'Facebook',url:'https://www.facebook.com/',icon:'f',desc:'Official website',mode:'external'},
+ {name:'GitHub',url:'https://github.com/',icon:'⌘',desc:'Code and projects',mode:'external'},
+ {name:'W3Schools',url:'https://www.w3schools.com/',icon:'W3',desc:'Web tutorials',mode:'external'}
 ];
-const KEY="uwp-v2-bookmarks";
-let active="All";
-const $=id=>document.getElementById(id);
-function read(){try{const x=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(x)?x:[]}catch{return[]}}
-function write(x){localStorage.setItem(KEY,JSON.stringify(x))}
-function safeUrl(s){try{const u=new URL(s);return ["http:","https:"].includes(u.protocol)?u.href:null}catch{return null}}
-function render(){
- const all=[...DEFAULTS,...read().map(x=>({...x,custom:true,icon:(x.name||"?").slice(0,2).toUpperCase()}))];
- const cats=["All",...new Set(all.map(x=>x.category))];
- $("filters").replaceChildren();
- cats.forEach(c=>{const b=document.createElement("button");b.className="filter"+(active===c?" active":"");b.textContent=c;b.onclick=()=>{active=c;render()};$("filters").append(b)});
- const visible=active==="All"?all:all.filter(x=>x.category===active);
- $("sites").replaceChildren();$("count").textContent=visible.length+" websites";
- visible.forEach(x=>{const a=document.createElement("a");a.className="tile";a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";
- const ic=document.createElement("span");ic.className="tileicon";ic.textContent=x.icon;
- const d=document.createElement("span");const strong=document.createElement("strong");strong.textContent=x.name;const small=document.createElement("small");small.textContent=x.category+" · "+x.url;d.append(strong,small);
- const ar=document.createElement("span");ar.className="arrow";ar.textContent="↗";a.append(ic,d,ar);$("sites").append(a)});
- const bm=$("bookmarks");bm.replaceChildren();const saved=read();
- if(!saved.length){const p=document.createElement("p");p.className="empty";p.textContent="No bookmarks yet. Add a website above.";bm.append(p)}
- saved.forEach((x,i)=>{const row=document.createElement("div");row.className="item";const d=document.createElement("div");d.className="desc";const s=document.createElement("strong");s.textContent=x.name;const sm=document.createElement("small");sm.textContent=x.category+" · "+x.url;d.append(s,sm);const open=document.createElement("button");open.className="secondary";open.textContent="Open ↗";open.onclick=()=>window.open(x.url,"_blank","noopener,noreferrer");const del=document.createElement("button");del.className="danger";del.textContent="Remove";del.onclick=()=>{const a=read();a.splice(i,1);write(a);render()};row.append(d,open,del);bm.append(row)});
-}
-$("searchForm").onsubmit=e=>{e.preventDefault();const q=$("search").value.trim();if(!q)return;const u=safeUrl(/^[a-z][a-z\d+.-]*:/i.test(q)?q:"https://"+q);const dest=(!q.includes(" ")&&u&&(q.includes(".")||q.startsWith("localhost")))?u:"https://www.google.com/search?q="+encodeURIComponent(q);window.open(dest,"_blank","noopener,noreferrer")};
-$("addForm").onsubmit=e=>{e.preventDefault();const name=$("name").value.trim(),url=safeUrl($("url").value.trim()),category=$("category").value;if(!url){alert("Enter a valid http:// or https:// address.");return}const items=read();if(items.some(x=>x.url===url)){alert("That bookmark already exists.");return}items.push({name,url,category});write(items);$("addForm").reset();render()};
-render();
+const $=id=>document.getElementById(id);let currentUrl='';
+function validUrl(value){try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u:null}catch{return null}}
+function youtubeEmbed(u){const host=u.hostname.replace(/^www\./,'');let id='';if(host==='youtu.be')id=u.pathname.slice(1).split('/')[0];else if(host.endsWith('youtube.com')){if(u.pathname==='/watch')id=u.searchParams.get('v')||'';else if(/^\/(shorts|live|embed)\//.test(u.pathname))id=u.pathname.split('/')[2]||'';}return /^[\w-]{11}$/.test(id)?'https://www.youtube-nocookie.com/embed/'+id:null}
+function showInPortal(raw){const u=validUrl(raw);if(!u){alert('Please enter a valid http:// or https:// address.');return}const embed=youtubeEmbed(u);$('viewerUrl').value=u.href;currentUrl=u.href;$('viewerStatus').textContent=embed?'YouTube official embed':'Embedding may be restricted';$('frameArea').replaceChildren();if(embed){const frame=document.createElement('iframe');frame.src=embed;frame.title='YouTube video player';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;$('frameArea').append(frame)}else{$('frameArea').className='placeholder';$('frameArea').textContent='This website does not have a supported in-page viewer here. Use “Open official site” to visit it directly.'}}
+function openOfficial(){const u=validUrl(currentUrl||$('viewerUrl').value);if(!u){alert('Enter a valid website address first.');return}window.open(u.href,'_blank','noopener,noreferrer')}
+SITES.forEach(site=>{const b=document.createElement('button');b.className='tile';const icon=document.createElement('span');icon.className='tileicon';icon.textContent=site.icon;const label=document.createElement('span');label.innerHTML='<strong></strong><small></small>';label.querySelector('strong').textContent=site.name;label.querySelector('small').textContent=site.desc;b.append(icon,label);b.onclick=()=>{currentUrl=site.url;$('viewerUrl').value=site.url;$('viewerStatus').textContent='Official site';$('frameArea').className='placeholder';$('frameArea').textContent=site.name+' is opened through its official website. Select “Open official site” to continue.'};$('sites').append(b)});
+$('searchForm').onsubmit=e=>{e.preventDefault();const q=$('search').value.trim();if(!q)return;const u=validUrl(q.includes('://')?q:/^[\w.-]+\.[a-z]{2,}/i.test(q)?'https://'+q:'https://www.google.com/search?q='+encodeURIComponent(q));if(!u){alert('Invalid address.');return}if(youtubeEmbed(u)){showInPortal(u.href)}else if(u.hostname.includes('google.com')&&u.pathname==='/search'){openUrl(u.href)}else{currentUrl=u.href;$('viewerUrl').value=u.href;$('viewerStatus').textContent='Official website';$('frameArea').className='placeholder';$('frameArea').textContent='This page may not allow embedding. Use “Open official site”.'}};
+function openUrl(url){window.open(url,'_blank','noopener,noreferrer')}
+$('loadBtn').onclick=()=>showInPortal($('viewerUrl').value);$('openBtn').onclick=openOfficial;
+const KEY='uwp-v3-links';function readSaved(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return[]}}function renderSaved(){const box=$('bookmarks');box.replaceChildren();const items=readSaved();if(!items.length){box.textContent='No saved links yet.';box.className='bookmarks muted';return}box.className='bookmarks';items.forEach((item,i)=>{const row=document.createElement('div');row.className='bookmark';const span=document.createElement('span');const strong=document.createElement('strong');strong.textContent=item.name;const small=document.createElement('small');small.textContent=item.url;span.append(strong,small);const open=document.createElement('button');open.className='secondary';open.textContent='Open';open.onclick=()=>{currentUrl=item.url;$('viewerUrl').value=item.url;showInPortal(item.url)};const del=document.createElement('button');del.className='secondary';del.textContent='Delete';del.onclick=()=>{const a=readSaved();a.splice(i,1);localStorage.setItem(KEY,JSON.stringify(a));renderSaved()};row.append(span,open,del);box.append(row)})}
+$('saveForm').onsubmit=e=>{e.preventDefault();const name=$('saveName').value.trim(),u=validUrl($('saveUrl').value.trim());if(!u){alert('Enter a valid URL.');return}const items=readSaved();items.push({name,url:u.href});localStorage.setItem(KEY,JSON.stringify(items));$('saveForm').reset();renderSaved()};renderSaved();
 </script></body></html>

@@ -1,39 +1,32 @@
-# Universal Web Portal V2
+# Universal Web Portal V3.1
 
-A static HTML/CSS/JavaScript dashboard with an optional, restricted Cloudflare Worker proxy starter.
+A static website portal with official website links, saved links, and an official YouTube embed viewer where embedding is permitted.
 
-## What's included
-- `index.html`: mobile-friendly dashboard, search, categories and local bookmarks.
-- `worker.js`: optional GET/HEAD-only reverse proxy with a fixed upstream allowlist.
-- `README.md`: setup and deployment notes.
+## Files
+- `index.html` — portal interface.
+- `worker.js` — optional Cloudflare Worker with an approved-domain directory.
+- `wrangler.toml` — basic Worker deployment configuration.
 
-## 1. Publish the dashboard for free with GitHub Pages
-1. Create a GitHub repository, for example `universal-web-portal`.
-2. Upload `index.html` to the repository root.
-3. In **Settings → Pages**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`.
-4. Save and wait for GitHub Pages to publish the site.
+## Domains included in the Worker
+- YouTube: `youtube.com`, `www.youtube.com`, `m.youtube.com`, `youtu.be`, `youtube-nocookie.com` (including `www` aliases)
+- Instagram: `instagram.com`, `www.instagram.com`
+- Facebook: `facebook.com`, `www.facebook.com`, `m.facebook.com`, `fb.watch`
 
-The dashboard works without the proxy. Its search opens results in a new tab, and bookmarks are stored in the current browser's local storage.
+## Deploy the portal with Cloudflare Pages
+1. Create a Cloudflare Pages project.
+2. Upload this folder's contents (or connect a Git repository containing them).
+3. Use the project root as the build directory. No build command is required for this static page.
+4. Open the Pages deployment URL.
 
-## 2. Optional: deploy the proxy starter on Cloudflare Workers
-Only proxy domains you own or are explicitly authorized to proxy. This example is not intended to bypass school filtering or website access controls.
+## Deploy the Worker
+1. Create a Cloudflare Worker and deploy `worker.js`.
+2. Configure a route such as `your-pages-domain.example/api/*` to run this Worker, or use an equivalent Pages Functions setup.
+3. Test `https://YOUR-DOMAIN/api/health` and `https://YOUR-DOMAIN/api/sites`.
+4. If the Worker is hosted on a separate origin, optionally set the Worker variable `PORTAL_ORIGIN` to the exact approved Pages origin (for example `https://your-project.pages.dev`).
 
-1. Create a Cloudflare account and open **Workers & Pages**.
-2. Create a Worker.
-3. Replace its starter code with `worker.js`.
-4. Edit the `SITES` object near the top. Replace `https://www.example.com` with a domain you own or have written permission to proxy. Keep the key (e.g. `my-site`) simple.
-5. Deploy the Worker.
-6. Test `https://YOUR-WORKER.workers.dev/health`.
-7. Open `https://YOUR-WORKER.workers.dev/p/my-site/`.
-
-The worker only accepts GET and HEAD requests and does not forward browser cookies or authentication. It rewrites common same-origin HTML links, forms and asset URLs. It is a limited starter, not a general-purpose compatibility layer.
-
-## 3. Important limitations
-- Do not add Instagram, Facebook, YouTube or other third-party domains unless you have explicit permission to proxy them. Use official embeds/APIs where available.
-- Login, account sessions, POST forms, streaming/video, complex JavaScript apps, WebSockets, service workers, CSP-dependent features and cross-origin assets may not work.
-- Some upstream websites prohibit proxying in their terms or technical policies. Check permission and terms before deployment.
-- A proxy does not override school network controls, managed-browser policies, or institutional rules. Use only approved access methods.
-- Never use a public proxy to collect passwords, cookies, personal data, or bypass authentication.
-
-## Local test
-Open `index.html` in a browser. For proxy tests, deploy `worker.js` first; a local static file cannot run the Worker backend.
+## Important behavior
+- `/api/sites` returns the official destination URLs, domain aliases, and viewing notes as JSON.
+- The Worker does not relay or rewrite third-party website traffic and is not an open proxy.
+- YouTube videos can appear through YouTube's official embed player when the video and network permit embedding.
+- Instagram and Facebook generally restrict full-site iframe embedding; their official websites or approved embed tools must be used.
+- A domain listed here is not a network-access permission. If the school network blocks an approved site, ask the school administrator to allow it.

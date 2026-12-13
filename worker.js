@@ -1,141 +1,83 @@
 /*
- * Universal Web Portal V2 — Cloudflare Worker
+ * Universal Web Portal V3 — Cloudflare Worker
  *
- * IMPORTANT:
- * - Replace the example hostnames below with domains you own or are
- *   explicitly authorized to proxy.
- * - This starter is for public/read-only site content. Do not use it to
- *   collect credentials, bypass access controls, or proxy sites without
- *   permission.
- * - Route: https://YOUR-WORKER.workers.dev/p/<site-key>/<path>
+ * Provides an explicit directory of approved official destinations.
+ * It does NOT fetch, relay, rewrite, or proxy third-party pages. This keeps
+ * the Worker from becoming an open proxy or a way around school network rules.
+ *
+ * Routes:
+ *   GET /api/health  -> deployment status
+ *   GET /api/sites   -> official domains and supported viewing methods
  */
-const SITES = {
-  // Replace these examples with your own authorized upstreams.
-  "my-site": "https://www.example.com",
-  // "docs": "https://docs.your-domain.example",
-};
+const SITES = [
+  {
+    id: "youtube",
+    name: "YouTube",
+    url: "https://www.youtube.com/",
+    domains: ["youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be", "www.youtu.be", "youtube-nocookie.com", "www.youtube-nocookie.com"],
+    viewing: "official-embed-when-permitted",
+    note: "Only YouTube's official embed player is supported; some videos disable embedding."
+  },
+  {
+    id: "instagram",
+    name: "Instagram",
+    url: "https://www.instagram.com/",
+    domains: ["instagram.com", "www.instagram.com"],
+    viewing: "official-site-or-permitted-embed",
+    note: "Full-site iframe embedding is generally restricted by Instagram."
+  },
+  {
+    id: "facebook",
+    name: "Facebook",
+    url: "https://www.facebook.com/",
+    domains: ["facebook.com", "www.facebook.com", "m.facebook.com", "fb.watch"],
+    viewing: "official-site-or-permitted-embed",
+    note: "Full-site iframe embedding is generally restricted by Facebook."
+  }
+];
 
-const ALLOWED_METHODS = new Set(["GET", "HEAD"]);
-
-function response(text, status = 200, type = "text/plain; charset=utf-8") {
-  return new Response(text, { status, headers: { "content-type": type, "x-content-type-options": "nosniff" } });
-}
-
-function safePath(path) {
-  // Prevent encoded traversal and control characters in the upstream path.
-  let decoded;
-  try { decoded = decodeURIComponent(path); } catch { return null; }
-  if (decoded.includes("..") || /[\u0000-\u001f\\]/.test(decoded)) return null;
-  return path;
+function json(data, status = 200, request = null, env = {}) {
+  const headers = {
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "no-store",
+    "x-content-type-options": "nosniff"
+  };
+  // Same-origin Pages + Worker deployments need no CORS header. If a separate
+  // approved portal origin is used, set PORTAL_ORIGIN in Worker variables.
+  const origin = request?.headers.get("Origin");
+  const allowedOrigin = env.PORTAL_ORIGIN;
+  if (origin && allowedOrigin && origin === allowedOrigin) {
+    headers["access-control-allow-origin"] = allowedOrigin;
+    headers["vary"] = "Origin";
+  }
+  return new Response(JSON.stringify(data), { status, headers });
 }
 
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     const url = new URL(request.url);
-
-    if (url.pathname === "/" || url.pathname === "/health") {
-      return response("Universal Web Portal proxy is running. Configure an allowlisted site and visit /p/<site-key>/", 200);
+    if (request.method !== "GET" && request.method !== "HEAD") {
+      return json({ ok: false, message: "Method not allowed" }, 405, request, env);
     }
 
-    if (!ALLOWED_METHODS.has(request.method)) {
-      return response("Only GET and HEAD are enabled in this starter proxy.", 405);
+    if (url.pathname === "/" || url.pathname === "/health" || url.pathname === "/api/health") {
+      return json({
+        ok: true,
+        service: "Universal Web Portal",
+        version: "3.1",
+        mode: "approved-domain-directory",
+        proxyingThirdPartySites: false
+      }, 200, request, env);
     }
 
-    const match = url.pathname.match(/^\/p\/([a-z0-9-]+)(\/.*)?$/i);
-    if (!match) return response("Use /p/<site-key>/<path>", 404);
-
-    const key = match[1];
-    const upstreamOrigin = SITES[key];
-    if (!upstreamOrigin) return response("This site is not in the proxy allowlist.", 403);
-
-    const tail = match[2] || "/";
-    if (!safePath(tail)) return response("Invalid path.", 400);
-
-    const upstream = new URL(upstreamOrigin);
-    const target = new URL(tail + url.search, upstream.origin);
-
-    // Fixed origin from the allowlist; incoming requests cannot choose a host.
-    const headers = new Headers();
-    const accept = request.headers.get("accept");
-    if (accept) headers.set("accept", accept);
-    const language = request.headers.get("accept-language");
-    if (language) headers.set("accept-language", language);
-    headers.set("user-agent", "UniversalWebPortal-AuthorizedProxy/1.0");
-
-    let upstreamResponse;
-    try {
-      upstreamResponse = await fetch(target.toString(), {
-        method: request.method,
-        headers,
-        redirect: "manual"
-      });
-    } catch {
-      return response("Could not reach the configured upstream website.", 502);
+    if (url.pathname === "/api/sites") {
+      return json({
+        ok: true,
+        sites: SITES,
+        note: "This is a domain directory, not a proxy. Network access remains subject to school policy and each website's own embedding rules."
+      }, 200, request, env);
     }
 
-    const outHeaders = new Headers(upstreamResponse.headers);
-    outHeaders.delete("set-cookie");
-    outHeaders.delete("content-security-policy");
-    outHeaders.delete("content-security-policy-report-only");
-    outHeaders.delete("x-frame-options");
-
-    // Keep same-upstream redirects inside this proxy route.
-    const location = upstreamResponse.headers.get("location");
-    if (location) {
-      try {
-        const redirectUrl = new URL(location, target);
-        if (redirectUrl.origin === upstream.origin) {
-          const suffix = redirectUrl.pathname + redirectUrl.search + redirectUrl.hash;
-          outHeaders.set("location", `/p/${key}${suffix}`);
-        } else {
-          // Do not transparently proxy a redirect to a different host.
-          outHeaders.set("location", redirectUrl.toString());
-        }
-      } catch { /* leave original Location if it cannot be parsed */ }
-    }
-
-    const contentType = outHeaders.get("content-type") || "";
-    let body = upstreamResponse.body;
-
-    // Rewrite same-origin links and asset references in HTML so navigation
-    // remains under /p/<site-key>/. External hosts are left unchanged.
-    if (body && contentType.includes("text/html") && request.method !== "HEAD") {
-      const rewriter = new HTMLRewriter()
-        .on("a[href]", new URLAttributeRewriter("href", upstream.origin, key))
-        .on("form[action]", new URLAttributeRewriter("action", upstream.origin, key))
-        .on("img[src]", new URLAttributeRewriter("src", upstream.origin, key))
-        .on("script[src]", new URLAttributeRewriter("src", upstream.origin, key))
-        .on("link[href]", new URLAttributeRewriter("href", upstream.origin, key))
-        .on("iframe[src]", new URLAttributeRewriter("src", upstream.origin, key));
-      return rewriter.transform(new Response(body, {
-        status: upstreamResponse.status,
-        statusText: upstreamResponse.statusText,
-        headers: outHeaders
-      }));
-    }
-
-    return new Response(body, {
-      status: upstreamResponse.status,
-      statusText: upstreamResponse.statusText,
-      headers: outHeaders
-    });
+    return json({ ok: false, message: "Not found" }, 404, request, env);
   }
 };
-
-class URLAttributeRewriter {
-  constructor(attribute, origin, key) {
-    this.attribute = attribute;
-    this.origin = origin;
-    this.key = key;
-  }
-  element(element) {
-    const raw = element.getAttribute(this.attribute);
-    if (!raw || raw.startsWith("#") || /^(data:|mailto:|tel:|javascript:)/i.test(raw)) return;
-    try {
-      const parsed = new URL(raw, this.origin);
-      if (parsed.origin === this.origin) {
-        element.setAttribute(this.attribute, `/p/${this.key}${parsed.pathname}${parsed.search}${parsed.hash}`);
-      }
-    } catch { /* leave malformed or relative special values untouched */ }
-  }
-}
